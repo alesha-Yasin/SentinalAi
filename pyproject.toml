@@ -1,0 +1,20 @@
+[tool.black]
+line-length = 110
+target-version = ["py311"]
+extend-exclude = "alembic/versions"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = ["alembic/versions", "ml/data", "ml/models"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501", "B008", "BLE001"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "agents", "mlcommon", "prepare_dataset", "registry", "evaluate", "train_xgboost"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*.py" = ["E402"]
+"backend/alembic/env.py" = ["E402"]
